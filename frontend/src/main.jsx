@@ -4,6 +4,7 @@ import App from './App.jsx'
 import 'katex/dist/katex.min.css'
 import './styles.css'
 import { ClerkProvider, Show, SignIn, UserButton, useAuth } from '@clerk/react'
+import { Analytics } from '@vercel/analytics/react'
 
 const clerkKey = import.meta.env.VITE_CLERK_PUBLISHABLE_KEY
 
@@ -30,5 +31,6 @@ ReactDOM.createRoot(document.getElementById('root')).render(
     ) : (
       <div className="auth-config-error">Set VITE_CLERK_PUBLISHABLE_KEY to enable sign in.</div>
     )}
+    <Analytics />
   </React.StrictMode>
 )
